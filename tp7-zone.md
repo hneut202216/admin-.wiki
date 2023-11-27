@@ -40,8 +40,8 @@ $TTL 86400
     IN  NS  soa.woodytoys.lab.
     IN  NS  resolv.woodytoys.lab.
 
-1   IN  PTR soa.woodytoys.lab.    ; Correspondance IP à un nom de domaine
-2   IN  PTR resolv.woodytoys.lab. ; Correspondance IP à un nom de domaine
+1   IN  PTR resolv.woodytoys.lab.    ; Correspondance IP à un nom de domaine
+2   IN  PTR soa.woodytoys.lab. ; Correspondance IP à un nom de domaine
 3   IN  PTR dhcp.woodytoys.lab.   ; Correspondance IP à un nom de domaine
 4   IN  PTR www.woodytoys.lab.    ; Correspondance IP à un nom de domaine
 5   IN  PTR mail.woodytoys.lab.   ; Correspondance IP à un nom de domaine
