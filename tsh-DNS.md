@@ -86,7 +86,7 @@ Ce qui veut dire que le SOA n’a aucun problème.  Lee problème vient donc du 
 ![image](https://github.com/hneut202216/admin-/assets/147071100/3ba8b27f-e658-432c-b8bd-78cf724e664b)
 
 Nous pouvons conclure que le serveur DNS n’a pas accès au SOA et ne peut donc pas interagir avec le site intranet de l’entreprise.
-2. La solution
+### 3. La solution
 
 Pour pouvoir accéder au site www.formation.lab il faut changer les configuration du résolveur. Il faut ouvrir le fichier etc/bind/named.conf et rajoute cette suite de ligne :
 zone "formation.lab" IN {
@@ -99,15 +99,15 @@ ensuite relancer toutes les machines pour pouvoir utiliser le site formation.lab
 ![image](https://github.com/hneut202216/admin-/assets/147071100/502b60b3-d6b0-45ec-a3c5-33e6bf44c0da)
 
 
-Situation 3
-1.	Outils utilisé :
+## Situation 3
+### 1.	Outils utilisé :
 ifconfig : commande a utilisé sur un client pour savoir son adresse IP 
 ping : établissement d’un contact depuis la machine ou il est exécuter jusque l’adresse IP sur lequel est représenter une machine
 nslookup :permet d’avoir un adresse IP qui correspond a un nom de domaine ou inversement 
 dig : même principe que nslookup 
 Wireshark : application qui permet d’avoir un visuel sur les communication qu’il y a dans un réseaux
 
-2.	Vérification du problème :
+### 2.	Vérification du problème :
 L’employée nous dis qu’il y a un problème avec l’intranet de l’entreprise mais qu’il a accès a internet.
 
 Tout d’abord il faut lancer le DNS , le DHCP et le SOA. En démarrant le SOA , il indique un message d’erreur sur le fichiers formation.lab , ce fichiers renferme les différents IP associer au machine de l’intranet.
@@ -117,7 +117,7 @@ Ce messsage d’erreur indique le fichier formation.lab a un problème de FQDN(f
 
 ![image](https://github.com/hneut202216/admin-/assets/147071100/9c3f6adb-6a46-4db0-a1e1-cf62cf5185d9)
 
-3.	Solution :
+### 3.	Solution :
 
 Nous pouvons donc ouvrir le fichiers formation.lab qui se trouve dans la machine SOA.  Corriger le fichiers qui n’a pas utiliser de FQDN(fully query domaine name) .
 
