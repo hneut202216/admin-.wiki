@@ -60,4 +60,69 @@ Wireshark : application qui permet d’avoir un visuel sur les communication qu�
 L’employée dis qu'il n'arrive pas a accéder au site intranet de l'entreprise mais a tout de même accès a internet.
 Pour vérifier cela nous allons lancer le DNS , DHCP et le SOA. par la suite il faut utiliser la commande ifconfig pour regarder si le DHCP donne une adresse IP.
 
+![image](https://github.com/hneut202216/admin-/assets/147071100/bc7e1424-fecd-4a8c-8404-a49f843d7a87)
 
+Par la suite il faut vérifier que le pc sache accéder a internet donc il faut utiliser la commande "ping [www.google.com](http://www.google.com/)".
+
+![image](https://github.com/hneut202216/admin-/assets/147071100/df02dcfc-362a-43ab-b46b-14ab9c8b9633)
+
+le ping mache bien donc essayons de pinger le site [www.formation.lab](http://www.formation.lab/) .
+
+![image](https://github.com/hneut202216/admin-/assets/147071100/cf6424dd-552e-4eeb-9270-cf48e673c6f1)
+
+Malheureusement le client avait raison nous ne pouvons pas avoir accès au site de l’entreprise. 
+Tout d’abord nous allons lancer Wireshark pour regarder les différentes communication sur le réseaux et refaire un "ping www.formation.lab" .
+
+![image](https://github.com/hneut202216/admin-/assets/147071100/c7d61553-6e35-4555-a5ad-8595902edc34)
+
+les réponse du DNS indique qu'il ne trouve rien mais renvoie des information a propos du DNS qui ne convient pas au formation.lab (problème au DNS).
+
+La prochaine étape est de vérifier que le SOA marche correctement avec le commande « nslookup [www.formation.lab](http://www.formation.lab/) 192.168.0.2 » (requête itérative).
+
+![image](https://github.com/hneut202216/admin-/assets/147071100/00015c7c-9800-4f91-a742-4701c8282e19)
+
+Ce qui veut dire que le SOA n’a aucun problème.  Lee problème vient donc du DNS car il n’arrive pas a accéder au SOA quand il fait une demande intranet.
+
+![image](https://github.com/hneut202216/admin-/assets/147071100/3ba8b27f-e658-432c-b8bd-78cf724e664b)
+
+Nous pouvons conclure que le serveur DNS n’a pas accès au SOA et ne peut donc pas interagir avec le site intranet de l’entreprise.
+2. La solution
+
+Pour pouvoir accéder au site www.formation.lab il faut changer les configuration du résolveur. Il faut ouvrir le fichier etc/bind/named.conf et rajoute cette suite de ligne :
+zone "formation.lab" IN {
+        type forward;
+        forwarders {192.168.0.2;};
+        forward only;
+};
+ensuite relancer toutes les machines pour pouvoir utiliser le site formation.lab. il est aussi possible de faire une vérification en faisant un ping www.formation.lab
+
+![image](https://github.com/hneut202216/admin-/assets/147071100/502b60b3-d6b0-45ec-a3c5-33e6bf44c0da)
+
+
+Situation 3
+1.	Outils utilisé :
+ifconfig : commande a utilisé sur un client pour savoir son adresse IP 
+ping : établissement d’un contact depuis la machine ou il est exécuter jusque l’adresse IP sur lequel est représenter une machine
+nslookup :permet d’avoir un adresse IP qui correspond a un nom de domaine ou inversement 
+dig : même principe que nslookup 
+Wireshark : application qui permet d’avoir un visuel sur les communication qu’il y a dans un réseaux
+
+2.	Vérification du problème :
+L’employée nous dis qu’il y a un problème avec l’intranet de l’entreprise mais qu’il a accès a internet.
+
+Tout d’abord il faut lancer le DNS , le DHCP et le SOA. En démarrant le SOA , il indique un message d’erreur sur le fichiers formation.lab , ce fichiers renferme les différents IP associer au machine de l’intranet.
+Ce messsage d’erreur indique le fichier formation.lab a un problème de FQDN(fully query domain name) , on peut le remarqué grâce au  soa.formation.lab.formation.lab , car il y a une repetition du nom de domaine.
+
+
+
+![image](https://github.com/hneut202216/admin-/assets/147071100/9c3f6adb-6a46-4db0-a1e1-cf62cf5185d9)
+
+3.	Solution :
+
+Nous pouvons donc ouvrir le fichiers formation.lab qui se trouve dans la machine SOA.  Corriger le fichiers qui n’a pas utiliser de FQDN(fully query domaine name) .
+
+![image](https://github.com/hneut202216/admin-/assets/147071100/813f19ff-da8c-474f-a46b-b98624b629e4)
+
+Relancer le SOA et exécuter un ping [www.formation.lab](http://www.formation.lab/) qui marchera car le fichier de zone est bien configuré.
+
+![image](https://github.com/hneut202216/admin-/assets/147071100/c46bbfd4-4650-4e80-bd82-71ca37ba1d7e)
